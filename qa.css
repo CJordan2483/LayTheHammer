@@ -249,7 +249,7 @@ a.issue:hover,a.issue:focus-visible { opacity:1; background:#13293f; box-shadow:
 .subject-grid a:nth-child(5n+3){--c:#db9aff}
 .subject-grid a:nth-child(5n+4){--c:#58e9ae}
 .subject-grid a:nth-child(5n){--c:#ff8a83}
-.subject-grid b{color:var(--c);font:700 1.15rem monospace}
+.subject-grid b{color:var(--c);font:700 .98rem monospace}
 .subject-grid a:hover,.subject-grid a:focus-visible{outline:2px solid var(--c);color:var(--c)}
 .staff{grid-template-columns:1fr 1fr}
 .staff>div,.known,.release-counts a{background:#0c192b;border:1px solid #30435d;border-radius:14px;padding:1.3rem}
@@ -310,3 +310,35 @@ a.issue:hover,a.issue:focus-visible { opacity:1; background:#13293f; box-shadow:
 @media(max-width:1060px){.menu{font-size:.84rem;gap:.75rem}}
 @media(max-width:760px){.beta-notice{grid-template-columns:100%;gap:1rem}}
 @media(max-width:500px){.beta-tag{font-size:.68rem;width:4.9rem;box-sizing:border-box;text-align:center;padding:.2rem}.brand img{height:34px}.nav{gap:.3rem;padding:.4rem .55rem}.brand{letter-spacing:.02em}#toggle{padding:.4rem}}
+
+/* Finance department */
+.beta-notice{margin-top:clamp(1rem,3vw,2.5rem)}
+.fund-link,.fund-page a:not(.btn){color:#ffda54;font-weight:750}
+.fund-link{padding:.65rem .35rem}
+.fund-call,.fund-panel{display:grid;align-items:center;gap:1.5rem;background:radial-gradient(ellipse at top right,#13415d,transparent 66%),#0c192b;border:1px solid #315675;border-radius:20px;padding:clamp(1.1rem,3vw,2.5rem)}
+.fund-call{grid-template-columns:1fr auto;width:calc(100% - 2rem);box-sizing:border-box}
+.fund-call h2,.fund-panel h2{margin:.45rem 0}
+.fund-call p{margin:0}
+.fund-page{margin-top:clamp(2rem,5vw,4rem);overflow-wrap:anywhere}
+.fund-page h1{font-size:clamp(2.3rem,5.2vw,4.7rem);line-height:1;letter-spacing:-.04em;margin:.3em 0}
+.fund-page h1 span{color:#ffcd17}
+.fund-page>p{font-size:1.18rem;margin:0 0 1.8rem}
+.fund-panel{grid-template-columns:1.45fr 1fr;align-items:stretch;border-top:3px solid #68e4c7}
+.fund-panel small{color:#6ff3d1;font:700 .8rem monospace;letter-spacing:.075em}
+.fund-panel .fine{font-size:.9rem;line-height:1.5;margin-bottom:0}
+.amounts{display:flex;flex-wrap:wrap;gap:.55rem;margin:1.3rem 0}
+.amounts a{flex:1 1 9rem;display:grid;place-items:center;min-height:3.3rem;background:#071224;border:1px solid #54748c;border-radius:10px;font:700 .98rem monospace}
+.amounts a:hover,.amounts a:focus-visible{outline:2px solid #ffce22;background:#20354b}
+.budget{background:#060f1f;border:1px solid #345268;border-radius:15px;padding:1.3rem}
+.budget dl{display:block;background:none;border:0;margin:1rem 0}
+.budget dl div{padding:.75rem 0;border-top:1px solid #29415c}
+.budget dd{margin:.25rem 0;color:#eef6ff}
+.no-cost{max-width:48rem;margin:2rem 0}
+@media(max-width:760px){
+.fund-call,.fund-panel{grid-template-columns:minmax(0,1fr)}
+.fund-page .btn,.fund-call .btn{font-size:.9rem;white-space:normal;text-align:center}
+}
+
+.budget small{color:#ffcd36}
+.budget p{color:#edf2ff;line-height:1.6}
+.real-payment small{font-size:.98rem}

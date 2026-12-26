@@ -210,7 +210,7 @@ if ($('#system-notice')) {
   ack.onclick = () => {
     try { localStorage.setItem(acknowledged,'yes'); } catch {}
     warning.hidden = true;
-    const next = $('#truth-section');
+    const next = $('#welcome');
     next.tabIndex = -1;
     next.focus({preventScroll:true});
     next.scrollIntoView();
