@@ -128,15 +128,20 @@ if ($('#filters')) {
 }
 document.querySelectorAll('.share').forEach(button => {
   button.onclick = async () => {
-    const url = location.href.split('#')[0];
+    const verdict = button.dataset.verdict;
+    const url = $('link[rel=canonical]').href + (verdict ? '#hammer' : '');
+    const title = $('meta[property="og:title"]').content;
+    const text = verdict ? 'Final disposition · '+verdict : title;
+    const status = button.nextElementSibling;
+    status.textContent = '';
     try {
-      if (navigator.share) await navigator.share({title:document.title,url});
+      if (navigator.share) await navigator.share({title,text,url});
       else {
-        await navigator.clipboard.writeText(url);
+        await navigator.clipboard.writeText(verdict ? text + String.fromCharCode(10) + url : url);
         button.nextElementSibling.textContent = 'Link copied';
       }
     } catch (err) {
-      if (err.name !== 'AbortError') button.nextElementSibling.textContent = url;
+      if (err.name !== 'AbortError') status.textContent = verdict ? text+' '+url : url;
     }
   };
 });
@@ -146,7 +151,11 @@ const aged = [...document.querySelectorAll('[data-age]')].filter(li => {
   return days >= 7;
 });
 if (aged.length) {
+  aged.sort((a,b)=>Date.parse(a.dataset.age)-Date.parse(b.dataset.age));
   $('#forgotten').hidden = false;
+  $('#overdue').textContent = aged.length+' waiting at least a week. The escalation went straight to the guy who ignored it.';
+  $('#oldest').hidden = aged.length < 2;
+  $('#oldest').onclick = () => aged.forEach((li,i)=>li.hidden=i!==0);
   $('#neglect').hidden = aged.length < 2;
   $('#neglect').onclick = () => {
     const pool = aged.filter(li=>li.hidden);
@@ -245,3 +254,87 @@ if (hammer) {
     observer.observe(hammer);
   }
 }
+
+// Store IDs only. All titles and destinations come from the published catalog.
+document.querySelectorAll('.reader-tools').forEach(el=>el.hidden=false);
+function readerQueue(){
+  const report = $('[data-ticket]');
+  const panel = $('#personal');
+  if (!report && !panel) return;
+  const status = panel ? $('#disk') : report.querySelector('[role=status]');
+  const key = 'lth-reader-v1';
+  const save = $('.save-ticket');
+  function unavailable(){
+    status.textContent = 'Browser storage unavailable. Check site permissions to use your queue.';
+    if (save) save.disabled=true;
+    if (panel) panel.hidden=true;
+  }
+  function read(){
+    const data = JSON.parse(localStorage.getItem(key)||'{}');
+    const ids = x=>Array.isArray(x) ? [...new Set(x.filter(Number.isInteger))] : [];
+    return {saved:ids(data.saved), recent:ids(data.recent), remember:data.remember===true};
+  }
+  function change(update){
+    try {
+      const data=read();
+      update(data);
+      localStorage.setItem(key,JSON.stringify(data));
+      render(data);
+    } catch {unavailable()}
+  }
+  function list(name, ids){
+    const ul = $('#'+name);
+    ul.replaceChildren();
+    for (const id of ids){
+      const source=$('#catalog').content.querySelector('[data-id="'+id+'"]');
+      if (!source) continue;
+      const li=document.createElement('li');
+      li.append(source.cloneNode(true));
+      if (name==='saved'){
+        const remove=document.createElement('button');
+        remove.textContent='Remove';
+        remove.setAttribute('aria-label','Remove '+source.textContent);
+        remove.onclick=()=>change(d=>d.saved=d.saved.filter(n=>n!==id));
+        li.append(remove);
+      }
+      ul.append(li);
+    }
+    if (!ul.children.length){
+      const empty=document.createElement('li');
+      empty.textContent=name==='saved'?'Choose Save bug on any report to put it here.':'No recent reports.';
+      ul.append(empty);
+    }
+  }
+  function render(data){
+    if (panel){
+      panel.hidden=false;
+      $('#remember').checked=data.remember;
+      list('saved',data.saved);
+      list('recent',data.recent);
+      $('#erase').disabled=!data.recent.length;
+    } else {
+      const saved=data.saved.includes(Number(report.dataset.ticket));
+      save.textContent=saved?'★ Saved':'☆ Save bug';
+      save.setAttribute('aria-pressed',saved);
+    }
+  }
+  function refresh(){
+    try {render(read())} catch {unavailable()}
+  }
+  if (panel){
+    $('#remember').onchange=e=>change(d=>d.remember=e.target.checked);
+    $('#erase').onclick=()=>change(d=>d.recent=[]);
+  } else {
+    const id=Number(report.dataset.ticket);
+    save.onclick=()=>change(d=>{
+      d.saved=d.saved.includes(id)?d.saved.filter(n=>n!==id):[id,...d.saved];
+    });
+    try {
+      if (read().remember) change(d=>d.recent=[id,...d.recent.filter(n=>n!==id)].slice(0,20));
+    } catch {unavailable()}
+  }
+  refresh();
+  window.addEventListener('pageshow',refresh);
+  window.addEventListener('storage',refresh);
+}
+readerQueue();
