@@ -342,3 +342,45 @@ a.issue:hover,a.issue:focus-visible { opacity:1; background:#13293f; box-shadow:
 .budget small{color:#ffcd36}
 .budget p{color:#edf2ff;line-height:1.6}
 .real-payment small{font-size:.98rem}
+
+/* Editorial closing. No network requests or community voting. */
+.hammer{isolation:isolate;position:relative;overflow:hidden;box-sizing:border-box;padding:clamp(1.1rem,4vw,3rem);background:radial-gradient(ellipse at top right,#123e5c,transparent 65%),repeating-linear-gradient(125deg,#0b1623,#0b1623 3px,#0d1a2b 4px);border:1px solid #325675;border-top:6px solid #ffcf18;border-radius:15px;margin:2rem 0;scroll-margin-top:6rem}
+.steel{position:absolute;width:70%;right:-9%;top:0;color:#4d91b0;opacity:.23;z-index:-1;pointer-events:none}
+.hammer-heading{font:950 clamp(1.7rem,5vw,3.5rem)/1 system-ui;color:#ffcf18;letter-spacing:-.035em}
+.verdict{margin:1.25rem 0 1.6rem;font:700 1.15rem/1.5 system-ui;color:white}
+.verdict small,.process{display:block;color:#7ae4ff;font:700 .8rem/1.6 monospace;letter-spacing:.06em}
+.hammer p,.hammer-text{color:#f5f9ff;line-height:1.55}
+.hammer-text{white-space:pre-wrap}
+.signed{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin:2rem 0;font:italic 700 1.4rem Georgia;color:white}
+.signed span{display:inline-block;transform:rotate(-4deg);font:950 1.1rem system-ui;letter-spacing:.08em;color:#ffcd28;border:4px double;padding:.35rem .6rem}
+.hammer .impact{background:#0b1525;color:#ffce19;border:1px solid #966f20;cursor:pointer;border-radius:2rem;margin-top:1rem;padding:.7rem 1rem;font:700 .9rem system-ui}
+.hammer output{text-transform:none;display:block;color:#a7c3db;margin-top:.6rem;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){
+.struck .signed span{animation:seal .48s ease-out both}
+.struck .steel{animation:arc .72s ease-out both}
+@keyframes seal{0%{opacity:0;transform:rotate(-10deg) scale(1.5)}40%{opacity:1;transform:rotate(-4deg) scale(.93)}100%{transform:rotate(-4deg)}}
+@keyframes arc{0%,100%{opacity:.23}32%{opacity:.65;filter:drop-shadow(0 0 10px #12c8ff)}}
+}
+
+/* Homepage only. Size the two title lines against their own column. */
+.manifest{container-type:inline-size}
+#welcome .imprint{position:relative;isolation:isolate;padding-bottom:1.35rem;border-bottom:1px solid #26384b}
+.imprint:before{content:"";position:absolute;inset:-3rem -1rem 0;z-index:-1;background:linear-gradient(#49bdff12 1px,transparent 1px),linear-gradient(90deg,#49bdff12 1px,transparent 1px);background-size:26px 26px;mask-image:radial-gradient(ellipse,#000,transparent 76%)}
+#welcome h1{font-size:min(11.4cqi,4.65rem);letter-spacing:-.045em;line-height:1.01;margin:0 0 .32em}
+.rebel{display:inline-block;position:relative;transform:rotate(-3deg);color:#ff605b;border:.15em double;border-radius:.13em;padding:.19em .38em .22em;font:1000 min(6.65cqi,2.35rem)/1.08 system-ui;letter-spacing:-.03em;background:#241017d9;box-shadow:0 0 32px #ef423417}
+.rebel:after{content:"";position:absolute;inset:-.14em;pointer-events:none;background:repeating-linear-gradient(111deg,transparent 0 7px,#0a101750 7px 8px,transparent 8px 19px);mask-image:repeating-radial-gradient(ellipse at 20% 80%,black 0 1px,transparent 2px 5px)}
+.fracture{position:absolute;right:0;bottom:3.6rem;width:38%;color:#3fbbff;opacity:.42;z-index:-1;filter:drop-shadow(0 0 4px #008dff)}
+.approval{margin-top:1.55rem;display:flex;align-items:baseline;gap:.3rem .85rem;flex-wrap:wrap;color:#a7bbcd;font: .82rem/1.45 system-ui}
+.approval b{text-transform:uppercase;letter-spacing:.07em;font:700 .72rem monospace;color:#69dff7}
+#welcome h2{margin:1.45rem 0 .65rem;letter-spacing:-.02em}
+#welcome .fund-link{border-bottom:1px dotted #ffcf1870;padding:.28rem 0}
+@media(max-width:540px){#welcome .cta{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+#welcome .btn{font-size:clamp(.75rem,3.5vw,.94rem);padding:.87rem .25rem;justify-content:center;text-align:center}
+#welcome .fund-link{grid-column:1/-1;justify-self:center}
+#welcome .fix-id{font-size:min(3.2cqi,.76rem)}}
+@media(prefers-reduced-motion:no-preference){
+.rebel{animation:authorize .46s cubic-bezier(.2,.7,.35,1) both;animation-delay:.14s}
+.fracture{animation:voltage 8s ease-out infinite}
+@keyframes authorize{from{opacity:0;transform:rotate(-10deg) scale(1.12)}65%{opacity:1;transform:rotate(-3deg) scale(.97)}}
+@keyframes voltage{0%,6%,10%,100%{opacity:.36}5%,8%{opacity:.95}}
+}

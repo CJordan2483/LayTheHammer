@@ -216,3 +216,32 @@ if ($('#system-notice')) {
     next.scrollIntoView();
   };
 }
+
+const hammer = document.querySelector('#hammer');
+if (hammer) {
+  const replay = hammer.querySelector('.impact');
+  const output = hammer.querySelector('output');
+  let hits = 0;
+  function strike() {
+    hammer.classList.remove('struck');
+    void hammer.offsetWidth;
+    hammer.classList.add('struck');
+  }
+  replay.hidden = false;
+  replay.onclick = () => {
+    strike();
+    hits++;
+    output.textContent = hits === 10
+      ? 'Unauthorized hammer activity detected. Management has been notified. Management is you.'
+      : 'Impact '+hits+' · Humanity still running.';
+  };
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries=>{
+      if (entries.some(entry=>entry.isIntersecting)) {
+        strike();
+        observer.disconnect();
+      }
+    },{threshold:0.1});
+    observer.observe(hammer);
+  }
+}
